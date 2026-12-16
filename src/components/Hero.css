@@ -40,9 +40,9 @@ background-repeat: no-repeat, no-repeat, no-repeat;
   top: 50%;
   left: 50%;
   width: clamp(250px, 40vw, 530px);
-  transform: translate(-50%, -50%) rotate(-6deg);
-  pointer-events: none;    /* clicks and hovers pass through to the page */
-  z-index: 2%;
+  transform:translate(-50%, -50%)rotate(-6deg);
+  pointer-events:none;    
+  z-index: 2;
   
 }
 
@@ -60,7 +60,7 @@ background-repeat: no-repeat, no-repeat, no-repeat;
   width: fit-content;
 
   color: #ffffff;
-  background: linear-gradient(
+  background:linear-gradient(
     135deg,
     rgba(192, 193, 248, 0.7) 0%,
     rgba(255, 218, 54, 0.829) 100%
@@ -86,12 +86,11 @@ background-repeat: no-repeat, no-repeat, no-repeat;
   display: inline-block;
   width: fit-content;
   padding: 0.75rem 2.25rem;
-  color: #ffffff;
+  color: #4d37377a;
   font-weight: 700;
   font-size: 2rem;
 
-  /* Same frosted gradient & border as your screenshot */
-  background: linear-gradient(
+  background:linear-gradient(
     90deg,
     rgba(192, 193, 248, 0.7) 0%,
     rgba(255, 218, 54, 0.829) 100%
@@ -113,7 +112,7 @@ background-repeat: no-repeat, no-repeat, no-repeat;
   height: 4.5rem;
   border-radius: 50%;     
 
-  background: linear-gradient(
+  background:linear-gradient(
     135deg,
     rgba(192, 193, 248, 0.7) 0%,
     rgba(255, 218, 54, 0.829) 100%
@@ -136,8 +135,8 @@ background-repeat: no-repeat, no-repeat, no-repeat;
   min-height: none;
   padding: 2rem;
 
-  color: #ffffff;
-  background: linear-gradient(
+  color: #4d37377a;
+  background:linear-gradient(
     135deg,
     rgba(192, 193, 248, 0.7) 0%,
     rgba(255, 218, 54, 0.829) 100%
