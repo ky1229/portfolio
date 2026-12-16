@@ -1,0 +1,22 @@
+.contact-section{
+    align-items: center;
+}
+.p{
+    text-align: center;
+    font-size: 3rem;
+    font-family: 'Instrument Serif', 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+    margin-bottom: 5rem;
+}
+
+.btn-pri{
+  color: #222120;
+  background: rgba(192, 193, 248, 0.55);
+  padding: 1.25rem;
+  border-radius: 100px;
+  border-color: #ffffff;
+  border-style: solid;
+  text-decoration: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+

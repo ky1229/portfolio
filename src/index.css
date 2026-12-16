@@ -1,0 +1,9 @@
+:root {
+  --bg: #f1f0db;
+  --text: #1a1a1a;
+  --muted: #555;
+  --accent: #8b0000;
+}
+body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif;}
+
+/* --bg: #f1f0db;

@@ -1,0 +1,120 @@
+.about-section {
+  position: relative;
+  isolation: isolate;
+  padding: 4rem 2rem;
+}
+
+.about-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/aest.png') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+}
+
+.about-content { max-width: 1100px; margin: 0 auto; }
+
+.section-title{
+  margin-top: 5rem;
+  margin-bottom: 5rem;  
+  text-align: center;
+  font-size: 45px;
+  color: #fff; 
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.what-i-do {
+  position: relative;
+  isolation: isolate;                
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.do-card:first-child { 
+  flex-direction: row;
+  align-items: center;
+  grid-column: 1 / -1; }
+
+.do-card {
+  display: flex;
+  flex-direction: column;
+  gap:1rem;
+  padding: 2rem;
+  border-radius: 16px;
+  color: #222120;
+  background: rgba(192, 193, 248, 0.55);         
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.do-card-img{
+  width: 100%;
+  height: 180px;
+  object-fit:cover;
+  border-radius: 10px;
+}
+
+.do-card:first-child .do-card-img {
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .do-card:first-child { flex-direction: column; }
+  .do-card:first-child .do-card-img { width: 100%; height: 200px; }
+}
+
+.do-card h4 { margin-bottom: 0.5rem; }
+.do-card p { line-height: 1.6; }
+
+.about-closing { margin-top: 2rem; text-align: center; }
+
+@media (max-width: 768px) {
+  .what-i-do { grid-template-columns: 1fr; }
+}
+
+.about-closing{
+    font-size: 3rem;
+    font-family: 'Instrument Serif', 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+.tech-marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+
+.tech-track {
+    display:flex;
+    width: max-content;
+  list-style: none;
+  animation: scroll-right 18s linear infinite;
+}
+
+.tech-track li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  padding: 0 1.5rem;
+  white-space: nowrap;       
+  font-size: 1.5rem;
+}
+
+.tech-marquee:hover .tech-track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
