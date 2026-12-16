@@ -1,21 +1,18 @@
 import { transform } from 'lightningcss';
-import { readdirSync, readFileSync, statSync } from 'fs';
-import { join } from 'path';
+import { readFileSync } from 'fs';
 
-function walk(dir) {
-  return readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.css') ? [p] : [];
-  });
-}
+const order = [
+  'src/index.css',
+  'src/App.css',
+  'src/components/Hero.css',
+  'src/components/Projects.css',
+  'src/components/About.css',
+  'src/components/Contact.css',
+];
 
-for (const file of walk('src')) {
-  const code = readFileSync(file);
-  try {
-    const res = transform({ filename: file, code, minify: true, errorRecovery: true });
-    console.log(`${file}: ${code.length} bytes -> ${res.code.length} bytes`);
-    for (const w of res.warnings) console.log(`   WARN line ${w.loc.line}: ${w.message}`);
-  } catch (e) {
-    console.log(`FAIL ${file} line ${e.loc?.line}: ${e.message}`);
-  }
+let merged = '';
+for (const f of order) {
+  merged += readFileSync(f, 'utf8') + '\n';
+  const out = transform({ filename: 'merged.css', code: Buffer.from(merged), minify: true, errorRecovery: true });
+  console.log('after', f, '->', out.code.length, 'bytes');
 }
